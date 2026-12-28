@@ -16,10 +16,12 @@
 
 namespace block_user_memo\privacy;
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 use \core_privacy\local\request\writer;
 use \core_privacy\local\metadata\collection;
-
-defined('MOODLE_INTERNAL') || die();
 
 class provider implements \core_privacy\local\metadata\provider {
 

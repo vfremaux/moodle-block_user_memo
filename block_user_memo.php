@@ -15,8 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Main class of the block_user_memo plugin.
+ *
  * @package   block_user_memo
- * @category  blocks
  * @author    Valery Fremaux (valery.fremaux@edunao.com)
  * @copyright 2015 Valery Fremaux
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -31,18 +32,32 @@ defined('MOODLE_INTERNAL') || die();
 require_once($CFG->dirroot.'/blog/locallib.php');
 require_once($CFG->dirroot.'/tag/lib.php');
 
+/**
+ * Block user memo class.
+ */
 class block_user_memo extends block_base {
 
+    /** @var mixed Controllermessage. */
     public $controllermessage = '';
 
+    /**
+     * Standard initialization.
+     */
     public function init() {
         $this->title = get_string('pluginname', 'block_user_memo');
     }
 
+    /**
+     * Where the block can be added.
+     * @return array
+     */
     public function applicable_formats() {
-        return array('all' => true);   // Needs work to make it work on tags MDL-11960.
+        return ['all' => true];   // Needs work to make it work on tags MDL-11960.
     }
 
+    /**
+     * Instance specialization.
+     */
     public function specialization() {
         global $CFG;
 
@@ -53,18 +68,34 @@ class block_user_memo extends block_base {
         $controller->process($action);
     }
 
+    /**
+     * Tells if several instances are allowed on a page.
+     * @return bool
+     */
     public function instance_allow_multiple() {
         return false;
     }
 
+    /**
+     * Tells if the block has global settings.
+     * @return bool
+     */
     public function has_config() {
         return false;
     }
 
+    /**
+     * Tells if instances can be configured.
+     * @return bool
+     */
     public function instance_allow_config() {
         return true;
     }
 
+    /**
+     * Block content.
+     * @return mixed
+     */
     public function get_content() {
         global $PAGE;
 
@@ -89,10 +120,10 @@ class block_user_memo extends block_base {
      * @param int $userid the blog's owner
      * @param int $blockid the usermemo block instance
      */
-    static public function export_to_blog($userid, $blockid) {
+    public static function export_to_blog($userid, $blockid) {
         global $COURSE, $DB, $USER;
 
-        $memos = $DB->get_records('block_user_memo', array('blockid' => $blockid, 'userid' => $userid), 'sortorder');
+        $memos = $DB->get_records('block_user_memo', ['blockid' => $blockid, 'userid' => $userid], 'sortorder');
         if (!empty($memos)) {
             foreach ($memos as $m) {
                 $memotext[] = '<p>'.$m->memo.'</p>';
@@ -101,18 +132,18 @@ class block_user_memo extends block_base {
             return;
         }
 
-        $params = array(
+        $params = [
             'userid' => $userid,
             'subject' => get_string('mynotes', 'block_user_memo', $COURSE->fullname),
             'summary' => implode('', $memotext),
             'publishstate' => 0,
             'courseid' => $COURSE->id,
-        );
+        ];
 
         $blogentry = new blog_entry(null, $params);
         $blogentry->add();
 
         // Purge old memo.
-        $DB->delete_records('block_user_memo', array('blockid' => $blockid, 'userid' => $USER->id));
+        $DB->delete_records('block_user_memo', ['blockid' => $blockid, 'userid' => $USER->id]);
     }
 }

@@ -17,11 +17,12 @@
 /**
  * PHPUnit data generator tests
  *
- * @package    block_online_users
- * @category   phpunit
+ * @package    block_user_memo
  * @copyright  2012 Petr Skoda {@link http://skodak.org}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
+namespace block_user_memo;
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
@@ -31,19 +32,20 @@
  * PHPUnit data generator testcase
  *
  * @package    block_user_memo
- * @category   phpunit
  * @copyright  2012 Petr Skoda {@link http://skodak.org}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \block_user_memo_generator
  */
-class block_user_memo_generator_testcase extends advanced_testcase {
-
-    public function test_generator() {
+final class generator_test extends \advanced_testcase {
+    /**
+     * Tests the block generator.
+     */
+    public function test_generator(): void {
         global $DB;
 
         $this->resetAfterTest(true);
 
         $beforeblocks = $DB->count_records('block_instances');
-        $beforecontexts = $DB->count_records('context');
 
         /** @var block_online_users_generator $generator */
         $generator = $this->getDataGenerator()->get_plugin_generator('block_user_memo');
@@ -52,7 +54,7 @@ class block_user_memo_generator_testcase extends advanced_testcase {
 
         $generator->create_instance();
         $generator->create_instance();
-        $bi = $generator->create_instance();
+        $generator->create_instance();
         $this->assertEquals($beforeblocks + 3, $DB->count_records('block_instances'));
 
     }

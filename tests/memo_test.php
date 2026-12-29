@@ -22,6 +22,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+namespace block_user_memo;
+
 defined('MOODLE_INTERNAL') || die();
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
@@ -40,11 +42,14 @@ global $CFG;
  * @package    block_user_memo
  * @copyright  2013 Adrian Greeve <adrian@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \block_user_memo_controller
  */
-class block_user_memo_memo_testcase extends advanced_testcase {
+final class memo_test extends \advanced_testcase {
 
+    /** @var object Course. */
     protected $course;
 
+    /** @var mixed Blockinstance. */
     protected $blockinstance;
 
     /**
@@ -55,8 +60,8 @@ class block_user_memo_memo_testcase extends advanced_testcase {
         $this->resetAfterTest();
 
         $this->course = $this->getDataGenerator()->create_course();
-        $context = context_course::instance($this->course->id);
-        $record = new StdClass;
+        $context = \context_course::instance($this->course->id);
+        $record = new \StdClass;
         $record->parentcontext = $context->id;
         $record->blockname = 'user_memo';
         $record->showinsubcontexts = '';
@@ -65,16 +70,19 @@ class block_user_memo_memo_testcase extends advanced_testcase {
 
         $blockrecord = $this->getDataGenerator()->create_block('user_memo', $record);
         $this->blockinstance = block_instance('user_memo', $blockrecord);
-        $this->context = context_block::instance($this->blockinstance->instance->id);
+        $this->context = \context_block::instance($this->blockinstance->instance->id);
     }
 
-    public function test_memo() {
+    /**
+     * Tests adding and removing memos.
+     */
+    public function test_memo(): void {
         global $DB, $CFG;
 
-        $beforememos = $DB->count_records('block_user_memo', array());
+        $beforememos = $DB->count_records('block_user_memo', []);
 
         require_once($CFG->dirroot.'/blocks/user_memo/block_user_memo.controller.php');
-        $controller = new block_user_memo_controller($this->blockinstance);
+        $controller = new \block_user_memo_controller($this->blockinstance);
 
         $params['memo'] = "This is a test memo";
         $controller->receive('addmemo', $params);
@@ -88,14 +96,13 @@ class block_user_memo_memo_testcase extends advanced_testcase {
         $controller->receive('addmemo', $params);
         $controller->process('addmemo');
 
-        $this->assertEquals($beforememos + 3, $DB->count_records('block_user_memo', array()));
-        $this->assertEquals(3, $DB->count_records('block_user_memo', array('blockid' => $this->blockinstance->instance->id)));
+        $this->assertEquals($beforememos + 3, $DB->count_records('block_user_memo', []));
+        $this->assertEquals(3, $DB->count_records('block_user_memo', ['blockid' => $this->blockinstance->instance->id]));
 
-        // $controller->receive('clearmemo');
         $controller->process('clearmemo');
 
-        $this->assertEquals($beforememos, $DB->count_records('block_user_memo', array()));
-        $this->assertEquals(0, $DB->count_records('block_user_memo', array('blockid' => $this->blockinstance->instance->id)));
+        $this->assertEquals($beforememos, $DB->count_records('block_user_memo', []));
+        $this->assertEquals(0, $DB->count_records('block_user_memo', ['blockid' => $this->blockinstance->instance->id]));
 
     }
 }

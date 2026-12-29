@@ -15,8 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Main class of the block_user_memo plugin.
+ *
  * @package block_user_memo
- * @category  blocks
  * @author  Valery Fremaux (valery.fremaux@edunao.com)
  * @copyright  2015 Valery Fremaux
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -25,22 +26,33 @@
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
+/**
+ * Block user memo controller class.
+ */
 class block_user_memo_controller {
 
+    /** @var mixed Theblock. */
     protected $theblock;
 
+    /** @var object Data. */
     protected $data;
 
+    /** @var mixed Received. */
     protected $received;
 
+    /**
+     * Constructor.
+     * @param mixed $theblock
+     */
     public function __construct($theblock) {
         $this->theblock = $theblock;
     }
 
     /**
      * This is an early form of a controller, introducing testability.
-     * @TODO : unify controller signatures with more common practices
+     * TODO : unify controller signatures with more common practices
      * @see local_shop controllers.
      */
     public function receive($cmd, $data = null) {
@@ -73,6 +85,14 @@ class block_user_memo_controller {
         $this->received = true;
     }
 
+    /**
+     * Process.
+     * @param mixed $cmd
+     * @param int $userid
+     * @param int $courseid
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     */
     public function process($cmd, $userid = null, $courseid = null) {
         global $DB, $USER, $COURSE;
 
@@ -91,18 +111,18 @@ class block_user_memo_controller {
 
         // Perform controller.
         if ('deletememo' == $cmd) {
-            $DB->delete_records('block_user_memo', array('id' => $this->data->memoid));
+            $DB->delete_records('block_user_memo', ['id' => $this->data->memoid]);
         }
 
         if ('clearmemo' == $cmd) {
-            $DB->delete_records('block_user_memo', array('blockid' => $this->theblock->instance->id, 'userid' => $userid));
+            $DB->delete_records('block_user_memo', ['blockid' => $this->theblock->instance->id, 'userid' => $userid]);
             if (!defined('PHPUNIT_TEST')) {
-                redirect(new moodle_url('/course/view.php', array('id' => $courseid)));
+                redirect(new moodle_url('/course/view.php', ['id' => $courseid]));
             }
         }
 
         if ('addmemo' == $cmd) {
-            $sqlparams = array('blockid' => $this->theblock->instance->id, 'userid' => $userid);
+            $sqlparams = ['blockid' => $this->theblock->instance->id, 'userid' => $userid];
             $lastorder = $DB->get_field('block_user_memo', 'MAX(sortorder)', $sqlparams);
             $lastorder = 0 + @$lastorder + 1;
             $newmemo = new StdClass;
@@ -111,9 +131,9 @@ class block_user_memo_controller {
             $newmemo->blockid = $this->theblock->instance->id;
             $newmemo->timecreated = time();
             $newmemo->sortorder = $lastorder;
-            $memoid = $DB->insert_record('block_user_memo', $newmemo);
+            $DB->insert_record('block_user_memo', $newmemo);
             if (!defined('PHPUNIT_TEST')) {
-                redirect(new moodle_url('/course/view.php', array('id' => $courseid)));
+                redirect(new moodle_url('/course/view.php', ['id' => $courseid]));
             }
         }
 

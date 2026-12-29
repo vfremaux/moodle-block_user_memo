@@ -15,8 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Language strings of the block_user_memo plugin.
+ *
  * @package block_user_memo
- * @category  blocks
  * @author  Valery Fremaux (valery.fremaux@edunao.com)
  * @copyright  2015 Valery Fremaux
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -26,12 +27,12 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+$string['addmemo'] = 'Ajouter';
+$string['exportedtoblog'] = 'Vos notes ont été exportées dans votre blog';
+$string['exporttoblog'] = 'Exporter vers mon blog';
+$string['mynotes'] = 'Mes notes du cours {$a}';
+$string['pluginname'] = 'Memo utilisateur';
 $string['user_memo:addinstance'] = 'Peut ajouter un bloc Memo au cours';
 $string['user_memo:myaddinstance'] = 'Peut ajouter un bloc Memo à ma page personnalisée';
 
-$string['pluginname'] = 'Memo utilisateur';
-$string['exporttoblog'] = 'Exporter vers mon blog';
 
-$string['mynotes'] = 'Mes notes du cours {$a}';
-$string['exportedtoblog'] = 'Vos notes ont été exportées dans votre blog';
-$string['addmemo'] = 'Ajouter';

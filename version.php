@@ -18,7 +18,6 @@
  * Version details.
  *
  * @package     block_user_memo
- * @category    blocks
  * @author      Valery Fremaux (valery.fremaux@gmeil.com)
  * @copyright   2015 onwards Valery Fremaux (valery.fremaux@gmeil.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -38,4 +37,4 @@ $plugin->maturity = MATURITY_STABLE;
 $plugin->supported = [403, 405];
 
 // Non moodle attributes.
-$plugin->codeincrement = '4.5.0003';
+$plugin->codeincrement = '4.5.0004';

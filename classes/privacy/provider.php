@@ -20,12 +20,23 @@ namespace block_user_memo\privacy;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-use \core_privacy\local\request\writer;
-use \core_privacy\local\metadata\collection;
+use core_privacy\local\request\writer;
+use core_privacy\local\metadata\collection;
 
+/**
+ * Provider class.
+ * @package block_user_memo
+ * @copyright Valery Fremaux (valery.fremaux@gmail.com)
+ * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class provider implements \core_privacy\local\metadata\provider {
 
-    public static function get_metadata(collection $collection) : collection {
+    /**
+     * Get metadata.
+     * @param collection $collection
+     * @return collection
+     */
+    public static function get_metadata(collection $collection): collection {
 
         $fields = [
             'userid' => 'privacy:metadata:user_memo:userid',
@@ -44,9 +55,9 @@ class provider implements \core_privacy\local\metadata\provider {
      * @param   int           $userid       The user to search.
      * @return  contextlist   $contextlist  The list of contexts used in this plugin.
      */
-    public static function get_contexts_for_userid(int $userid) : contextlist {
+    public static function get_contexts_for_userid(int $userid): contextlist {
         $contextlist = new \core_privacy\local\request\contextlist();
- 
+
         $sql = "
             SELECT
                 c.id
@@ -65,13 +76,13 @@ class provider implements \core_privacy\local\metadata\provider {
                 bum.userid = :userid AND
                 bi.blockname = :blockname
         ";
- 
+
         $params = [
             'blockname'           => 'user_memo',
             'contextlevel'      => CONTEXT_BLOCK,
             'userid'  => $userid,
         ];
- 
+
         $contextlist->add_from_sql($sql, $params);
     }
 
@@ -87,8 +98,8 @@ class provider implements \core_privacy\local\metadata\provider {
         foreach ($contextlist->get_contexts() as $ctx) {
             $instance = writer::withcontext($ctx);
 
-            $params = array('blockid' => $ctx->instanceid,
-                            'userid' => $user->id);
+            $params = ['blockid' => $ctx->instanceid,
+                            'userid' => $user->id];
             $memos = $DB->get_records('block_user_memo', $params, 'sortorder');
             $data = new StdClass;
             $data->memos = $memos;
@@ -98,6 +109,10 @@ class provider implements \core_privacy\local\metadata\provider {
         }
     }
 
+    /**
+     * Delete data for all users in context.
+     * @param deletion_criteria $criteria
+     */
     public static function delete_data_for_all_users_in_context(deletion_criteria $criteria) {
         global $DB;
 
@@ -109,6 +124,10 @@ class provider implements \core_privacy\local\metadata\provider {
         $DB->delete_records('block_user_memo', ['blockid' => $context->instanceid]);
     }
 
+    /**
+     * Delete data for user.
+     * @param approved_contextlist $contextlist
+     */
     public static function delete_data_for_user(approved_contextlist $contextlist) {
         global $DB;
 

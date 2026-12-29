@@ -18,7 +18,6 @@
  * Online users block data generator class
  *
  * @package    block_user_memo
- * @category   test
  * @copyright  2012 Petr Skoda {@link http://skodak.org}
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,6 +26,9 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Block user memo generator class.
+ */
 class block_user_memo_generator extends testing_block_generator {
 
     /**
@@ -35,7 +37,7 @@ class block_user_memo_generator extends testing_block_generator {
      * @param array $options
      * @return stdClass activity record with extra cmid field
      */
-    public function create_instance($record = null, array $options = null) {
+    public function create_instance($record = null, ?array $options = null) {
         global $DB;
 
         $this->instancecount++;
@@ -48,7 +50,7 @@ class block_user_memo_generator extends testing_block_generator {
         $id = $DB->insert_record('block_instances', $record);
         context_block::instance($id);
 
-        $instance = $DB->get_record('block_instances', array('id' => $id), '*', MUST_EXIST);
+        $instance = $DB->get_record('block_instances', ['id' => $id], '*', MUST_EXIST);
 
         return $instance;
     }

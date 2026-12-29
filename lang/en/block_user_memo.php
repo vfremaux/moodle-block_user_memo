@@ -15,8 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Language strings of the block_user_memo plugin.
+ *
  * @package block_user_memo
- * @category  blocks
  * @author  Valery Fremaux (valery.fremaux@edunao.com)
  * @copyright  2015 Valery Fremaux
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -26,17 +27,17 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+$string['addmemo'] = 'Add';
+$string['exportedtoblog'] = 'Your notes have been exported to your blog';
+$string['exporttoblog'] = 'Export to my blog';
+$string['mynotes'] = 'My notes on course {$a}';
+$string['pluginname'] = 'User memo';
+$string['privacy:metadata:user_memo'] = 'User personal memos in courses';
+$string['privacy:metadata:user_memo:blockid'] = 'The ID of the block instance the memo is in';
+$string['privacy:metadata:user_memo:memo'] = 'The text of the memo';
+$string['privacy:metadata:user_memo:userid'] = 'The ID of the memo\'s author';
 $string['user_memo:addinstance'] = 'Can add a User Memo block';
 $string['user_memo:myaddinstance'] = 'Can add a User Memo block to my page';
 
-$string['pluginname'] = 'User memo';
-$string['exporttoblog'] = 'Export to my blog';
 
-$string['mynotes'] = 'My notes on course {$a}';
-$string['exportedtoblog'] = 'Your notes have been exported to your blog';
-$string['addmemo'] = 'Add';
 
-$string['privacy:metadata:user_memo'] = 'User personal memos in courses';
-$string['privacy:metadata:user_memo:userid'] = 'The ID of the memo\'s author';
-$string['privacy:metadata:user_memo:blockid'] = 'The ID of the block instance the memo is in';
-$string['privacy:metadata:user_memo:memo'] = 'The text of the memo';

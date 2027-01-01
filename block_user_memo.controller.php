@@ -32,7 +32,6 @@
  * Block user memo controller class.
  */
 class block_user_memo_controller {
-
     /** @var mixed Theblock. */
     protected $theblock;
 
@@ -62,7 +61,7 @@ class block_user_memo_controller {
             $this->data = (object)$data;
             return;
         } else {
-            $this->data = new \StdClass;
+            $this->data = new \StdClass();
         }
 
         switch ($cmd) {
@@ -125,7 +124,7 @@ class block_user_memo_controller {
             $sqlparams = ['blockid' => $this->theblock->instance->id, 'userid' => $userid];
             $lastorder = $DB->get_field('block_user_memo', 'MAX(sortorder)', $sqlparams);
             $lastorder = 0 + @$lastorder + 1;
-            $newmemo = new StdClass;
+            $newmemo = new StdClass();
             $newmemo->memo = $this->data->memo;
             $newmemo->userid = $userid;
             $newmemo->blockid = $this->theblock->instance->id;

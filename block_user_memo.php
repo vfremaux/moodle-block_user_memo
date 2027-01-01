@@ -36,7 +36,6 @@ require_once($CFG->dirroot.'/tag/lib.php');
  * Block user memo class.
  */
 class block_user_memo extends block_base {
-
     /** @var mixed Controllermessage. */
     public $controllermessage = '';
 

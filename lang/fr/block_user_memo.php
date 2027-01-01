@@ -34,5 +34,3 @@ $string['mynotes'] = 'Mes notes du cours {$a}';
 $string['pluginname'] = 'Memo utilisateur';
 $string['user_memo:addinstance'] = 'Peut ajouter un bloc Memo au cours';
 $string['user_memo:myaddinstance'] = 'Peut ajouter un bloc Memo à ma page personnalisée';
-
-

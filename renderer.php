@@ -31,7 +31,6 @@
  * Block user memo renderer class.
  */
 class block_user_memo_renderer extends plugin_renderer_base {
-
     /** @var mixed Theblock. */
     protected $theblock;
 

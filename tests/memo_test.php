@@ -45,7 +45,6 @@ global $CFG;
  * @covers     \block_user_memo_controller
  */
 final class memo_test extends \advanced_testcase {
-
     /** @var object Course. */
     protected $course;
 
@@ -61,7 +60,7 @@ final class memo_test extends \advanced_testcase {
 
         $this->course = $this->getDataGenerator()->create_course();
         $context = \context_course::instance($this->course->id);
-        $record = new \StdClass;
+        $record = new \StdClass();
         $record->parentcontext = $context->id;
         $record->blockname = 'user_memo';
         $record->showinsubcontexts = '';
@@ -103,6 +102,5 @@ final class memo_test extends \advanced_testcase {
 
         $this->assertEquals($beforememos, $DB->count_records('block_user_memo', []));
         $this->assertEquals(0, $DB->count_records('block_user_memo', ['blockid' => $this->blockinstance->instance->id]));
-
     }
 }

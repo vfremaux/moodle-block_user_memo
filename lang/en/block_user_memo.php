@@ -38,6 +38,3 @@ $string['privacy:metadata:user_memo:memo'] = 'The text of the memo';
 $string['privacy:metadata:user_memo:userid'] = 'The ID of the memo\'s author';
 $string['user_memo:addinstance'] = 'Can add a User Memo block';
 $string['user_memo:myaddinstance'] = 'Can add a User Memo block to my page';
-
-
-

@@ -30,7 +30,6 @@
  * Block user memo generator class.
  */
 class block_user_memo_generator extends testing_block_generator {
-
     /**
      * Create new block instance
      * @param array|stdClass $record

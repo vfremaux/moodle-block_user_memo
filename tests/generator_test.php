@@ -56,6 +56,5 @@ final class generator_test extends \advanced_testcase {
         $generator->create_instance();
         $generator->create_instance();
         $this->assertEquals($beforeblocks + 3, $DB->count_records('block_instances'));
-
     }
 }
